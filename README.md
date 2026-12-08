@@ -7,6 +7,10 @@
 - **完整产品需求文档（AI PRD）**：[docs/TrueFit_PRD_v1.0.md](docs/TrueFit_PRD_v1.0.md)
 - **15 组正式离线评测报告**：[eval/eval_summary_15.md](eval/eval_summary_15.md)
 
+<p align="center">
+  <img src="docs/images/truefit-home.png" alt="TrueFit 首页预览" width="100%" />
+</p>
+
 ---
 
 ## 一、产品痛点与核心设计
