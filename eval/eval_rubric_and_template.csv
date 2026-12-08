@@ -1,0 +1,4 @@
+case_id,scenario_type,target_role,jd_source,resume_snippet,v1_hallucination(0/1),v1_format_pass(0/1),v1_jd_match(1-5),v1_badcase_type,v2_hallucination(0/1),v2_format_pass(0/1),v2_jd_match(1-5),v2_interview_effective(0/1),notes
+CASE_001,跨方向转岗,AI产品经理实习,BOSS截图示例,示例：算法实习生转AI产品, , , , , , , , ,待填入真实样本
+CASE_002,经历单薄无数据,AI对话策略实习,BOSS截图示例,示例：课程项目无量化指标, , , , , , , , ,重点测防编造数字与追问引导
+CASE_003,同方向匹配,AI评测产品实习,BOSS截图示例,示例：有模型评测经历, , , , , , , , ,重点测短小标题与精炼度

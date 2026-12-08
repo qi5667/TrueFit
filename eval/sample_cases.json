@@ -1,0 +1,52 @@
+[
+  {
+    "case_id": "CASE_001",
+    "scenario_type": "跨方向转岗",
+    "target_role": "AI产品经理实习生",
+    "jd_text": "参与AI-Native产品/Agent平台的功能调研与效果评测；构建评测数据集，做Badcase分析与竞品分析，推动模型能力在业务场景落地。",
+    "experience": {
+      "id": "exp_1",
+      "title": "DENSO电装中国｜自动驾驶算法实习生",
+      "period": "2026.07 - 2026.10",
+      "original_text": "参与自动驾驶论文分类，梳理Sparse4D/SparseDrive时序感知与预测接口，从开源完整度和适配成本比较方案，整理候选表并输出HTML技术谱系。完成DiffusionDrive双卡训练，在6019条验证样本上L2 Avg=0.634m、碰撞率0.112%，补充他车预测与GT匹配分析，生成18张场景对照图。"
+    },
+    "extracted_facts": [
+      {"turn": 1, "dimension": "业务场景与痛点", "fact": "团队需要选出适配nuScenes和现有感知接口的预测方案，原论文分类存在45篇66项分歧。"},
+      {"turn": 2, "dimension": "个人方案权衡与技术细节", "fact": "用AI搭建了可筛选搜索的HTML技术谱系，并根据例会阅读反馈调整了信息密度。"}
+    ],
+    "skipped_dimensions": []
+  },
+  {
+    "case_id": "CASE_002",
+    "scenario_type": "经历单薄无量化指标",
+    "target_role": "AI对话策略产品实习生",
+    "jd_text": "分析用户需求和对话数据，定位AI对话中的体验问题，参与对话策略设计与效果优化，提升回答质量。",
+    "experience": {
+      "id": "exp_2",
+      "title": "校内课程项目｜基于Prompt的校园问答机器人",
+      "period": "2026.03 - 2026.05",
+      "original_text": "用大模型API帮社团做了一个校内选课与食堂问答小工具，写了一些系统提示词，让同学在群里试用了一下。"
+    },
+    "extracted_facts": [
+      {"turn": 1, "dimension": "业务场景与痛点", "fact": "新生总在群里重复问选课时间和食堂窗口，大模型直接答经常编造不存在的教室号。"}
+    ],
+    "skipped_dimensions": ["量化结果与交付产出"]
+  },
+  {
+    "case_id": "CASE_003",
+    "scenario_type": "同方向匹配",
+    "target_role": "多模态数据与评测产品实习生",
+    "jd_text": "参与图像/多模态模型效果评估，制定评估标准、设计测试用例、开展Badcase归因并协同研发优化数据生产链路。",
+    "experience": {
+      "id": "exp_3",
+      "title": "作物叶部虫害识别系统｜核心算法成员",
+      "period": "2025.07 - 2026.01",
+      "original_text": "清洗增强IP102数据，构建ResNet预筛与改进YOLOv8n双阶段模型，完成消融实验mAP50达90.9%；基于Flask开发Web识别系统，获软件著作权。"
+    },
+    "extracted_facts": [
+      {"turn": 1, "dimension": "业务场景与痛点", "fact": "田间实拍图片背景杂乱且部分叶片被遮挡，单阶段检测误检率高。"},
+      {"turn": 2, "dimension": "个人方案权衡与技术细节", "fact": "先用ResNet做有无虫害预筛再送入检测模型，牺牲极少延迟换取更低误检。"}
+    ],
+    "skipped_dimensions": []
+  }
+]

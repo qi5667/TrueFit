@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="65%" stop-color="#FDF3E7"/>
+      <stop offset="100%" stop-color="#F6EAE0"/>
+    </radialGradient>
+    <linearGradient id="furGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F39C62"/>
+      <stop offset="100%" stop-color="#DF783C"/>
+    </linearGradient>
+    <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22445C"/>
+      <stop offset="100%" stop-color="#173144"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F7FAF9"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1F3C50" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Soft Warm Background -->
+  <rect width="400" height="400" rx="56" fill="url(#bgGlow)"/>
+  <circle cx="200" cy="195" r="142" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="200" cy="195" r="118" fill="#FFF7EE" opacity="0.7"/>
+
+  <!-- Decorative Sparkles & Floating Shapes -->
+  <g fill="#F0A35E">
+    <path d="M84 96 L88 108 L100 112 L88 116 L84 128 L80 116 L68 112 L80 108 Z" opacity="0.9"/>
+    <circle cx="326" cy="92" r="5" opacity="0.7"/>
+  </g>
+  <g fill="#0D8170">
+    <path d="M322 132 L325 140 L333 143 L325 146 L322 154 L319 146 L311 143 L319 140 Z" opacity="0.85"/>
+    <circle cx="72" cy="240" r="4.5" opacity="0.55"/>
+  </g>
+  <circle cx="338" cy="250" r="6" fill="#F4B284" opacity="0.6"/>
+
+  <!-- Character Group -->
+  <g filter="url(#softShadow)">
+    <!-- Fluffy Tail peeking right -->
+    <path d="M276 286 C322 280, 344 238, 326 206 C312 184, 286 202, 276 232 Z" fill="url(#furGrad)"/>
+    <path d="M326 206 C316 195, 300 201, 294 214 C306 218, 318 225, 324 234 C334 224, 334 212, 326 206 Z" fill="#FFF7EE"/>
+
+    <!-- Ears -->
+    <path d="M116 146 C100 94, 120 66, 154 90 C166 98, 172 114, 174 128 Z" fill="url(#furGrad)"/>
+    <path d="M118 86 C113 84, 110 92, 114 104 C122 98, 130 94, 138 92 C129 86, 122 85, 118 86 Z" fill="#4A3224"/>
+    <path d="M128 134 C121 106, 130 94, 150 106 C158 112, 162 122, 163 130 Z" fill="#F9C6B2"/>
+
+    <path d="M284 146 C300 94, 280 66, 246 90 C234 98, 228 114, 226 128 Z" fill="url(#furGrad)"/>
+    <path d="M282 86 C287 84, 290 92, 286 104 C278 98, 270 94, 262 92 C271 86, 278 85, 282 86 Z" fill="#4A3224"/>
+    <path d="M272 134 C279 106, 270 94, 250 106 C242 112, 238 122, 237 130 Z" fill="#F9C6B2"/>
+
+    <!-- Torso / Shoulders -->
+    <path d="M126 322 C126 254, 152 224, 200 224 C248 224, 274 254, 274 322 C274 342, 244 352, 200 352 C156 352, 126 342, 126 322 Z" fill="url(#furGrad)"/>
+    <ellipse cx="200" cy="296" rx="46" ry="44" fill="#FFF7EE"/>
+
+    <!-- Head -->
+    <ellipse cx="200" cy="172" rx="88" ry="74" fill="url(#furGrad)"/>
+
+    <!-- Cute Cheek Cream Patches -->
+    <path d="M114 182 C122 158, 156 164, 174 184 C182 194, 190 198, 200 198 C210 198, 218 194, 226 184 C244 164, 278 158, 286 182 C282 220, 246 244, 200 244 C154 244, 118 220, 114 182 Z" fill="#FFF7EE"/>
+
+    <!-- Little Forehead Cream Tuft / Eyebrows -->
+    <ellipse cx="164" cy="136" rx="12" ry="6" transform="rotate(-10 164 136)" fill="#FFF7EE" opacity="0.92"/>
+    <ellipse cx="236" cy="136" rx="12" ry="6" transform="rotate(10 236 136)" fill="#FFF7EE" opacity="0.92"/>
+
+    <!-- Eyes (Warm & Hopeful) -->
+    <g>
+      <circle cx="163" cy="168" r="11.5" fill="#2A1E17"/>
+      <circle cx="167" cy="164" r="4" fill="#FFFFFF"/>
+      <circle cx="159" cy="172" r="2" fill="#FFFFFF" opacity="0.8"/>
+
+      <circle cx="237" cy="168" r="11.5" fill="#2A1E17"/>
+      <circle cx="241" cy="164" r="4" fill="#FFFFFF"/>
+      <circle cx="233" cy="172" r="2" fill="#FFFFFF" opacity="0.8"/>
+    </g>
+
+    <!-- Rosy Cheeks -->
+    <ellipse cx="136" cy="192" rx="13" ry="7.5" fill="#F4978E" opacity="0.52"/>
+    <ellipse cx="264" cy="192" rx="13" ry="7.5" fill="#F4978E" opacity="0.52"/>
+
+    <!-- Nose & Gentle Smile -->
+    <ellipse cx="200" cy="186" rx="9" ry="6.5" fill="#3A271D"/>
+    <ellipse cx="198" cy="184" rx="2.6" ry="1.5" fill="#FFFFFF" opacity="0.55"/>
+    <path d="M188 197 Q194 205 200 198 Q206 205 212 197" fill="none" stroke="#3A271D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Stylish Round Gold Glasses -->
+    <g fill="none" stroke="#C98A32" stroke-width="3.4">
+      <circle cx="163" cy="168" r="24" fill="#FFFFFF" fill-opacity="0.16"/>
+      <circle cx="237" cy="168" r="24" fill="#FFFFFF" fill-opacity="0.16"/>
+      <path d="M187 167 Q200 162 213 167" stroke-linecap="round"/>
+      <line x1="139" y1="166" x2="117" y2="160" stroke-linecap="round"/>
+      <line x1="261" y1="166" x2="283" y2="160" stroke-linecap="round"/>
+    </g>
+
+    <!-- Cozy Deep-Teal Scarf -->
+    <path d="M134 232 C158 250, 242 250, 266 232 C272 246, 268 264, 252 272 C226 284, 174 284, 148 272 C132 264, 128 246, 134 232 Z" fill="url(#scarfGrad)"/>
+    <!-- Mint Stripe on Scarf -->
+    <path d="M144 252 C174 265, 226 265, 256 252" fill="none" stroke="#0D8170" stroke-width="5" stroke-linecap="round"/>
+    <!-- Scarf Tail -->
+    <path d="M232 266 L262 262 L272 316 C272 322, 262 325, 252 322 L236 316 Z" fill="#1F3C50"/>
+    <line x1="240" y1="306" x2="268" y2="309" stroke="#0D8170" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Miniature Resume Card Held Gently in Front -->
+    <g transform="translate(148, 274) rotate(-3)">
+      <rect x="0" y="0" width="104" height="82" rx="12" fill="url(#cardGrad)" stroke="#DCE6E3" stroke-width="2"/>
+      <!-- Header bar -->
+      <rect x="12" y="14" width="38" height="8" rx="4" fill="#1F3C50"/>
+      <rect x="12" y="28" width="52" height="5" rx="2.5" fill="#C7D3DA"/>
+      <!-- Resume Lines -->
+      <rect x="12" y="42" width="76" height="5" rx="2.5" fill="#9CB0BC"/>
+      <rect x="12" y="53" width="64" height="5" rx="2.5" fill="#C7D3DA"/>
+      <rect x="12" y="64" width="70" height="5" rx="2.5" fill="#C7D3DA"/>
+      <!-- Verified Emerald Badge -->
+      <circle cx="84" cy="22" r="12" fill="#0D8170"/>
+      <path d="M78.5 22.5 L82.2 26.2 L89.8 18.4" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Cute Paws Holding Card -->
+    <ellipse cx="148" cy="314" rx="16" ry="12" transform="rotate(-12 148 314)" fill="#523729"/>
+    <ellipse cx="252" cy="312" rx="16" ry="12" transform="rotate(12 252 312)" fill="#523729"/>
+  </g>
+</svg>

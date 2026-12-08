@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrueFit · 你的每一份真实努力，都值得被看见</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" title="回到 TrueFit 首页">
+        <img class="brand-avatar" src="/static/assets/mascot.svg" alt="TrueFit 小真" onerror="this.style.display='none'" />
+        <span class="brand-name">TrueFit</span>
+      </div>
+
+      <!-- 3-Step Pill Nav (hidden on Landing Step 0, smoothly appears on Steps 1-3) -->
+      <nav class="step-nav hidden" id="stepNav" aria-label="流程步骤">
+        <div class="step-pill" id="stepPill"></div>
+        <button class="step-btn active" data-step="1" type="button">
+          <span class="step-idx">1</span>上传材料
+        </button>
+        <button class="step-btn" data-step="2" type="button" disabled>
+          <span class="step-idx">2</span>精修简历
+        </button>
+        <button class="step-btn" data-step="3" type="button" disabled>
+          <span class="step-idx">3</span>面试押题
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="btnFeedback" class="icon-pill btn-tactile" type="button" title="提交使用体验与吐槽反馈">
+          <span>💬 反馈</span>
+        </button>
+        <button id="btnMetrics" class="icon-pill btn-tactile" type="button" title="查看内测数据">
+          <span class="live-dot"></span>内测数据
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="toast" class="toast no-print" role="status"></div>
+
+    <!-- ===================================== -->
+    <!-- STEP 0: Minimal Warm Landing Page     -->
+    <!-- ===================================== -->
+    <section id="step-0" class="view active no-print">
+      <div class="landing">
+        <div class="landing-left">
+          <div class="landing-logo">TrueFit<span class="logo-dot">.</span></div>
+          <p class="landing-slogan">你的每一份真实努力，都值得被看见</p>
+
+          <div class="landing-cta-col">
+            <button id="btnEnterApp" class="btn-primary-hero btn-tactile btn-shimmer" data-magnetic type="button">
+              <span>开始打造我的简历</span>
+              <span class="arrow">→</span>
+            </button>
+            <button id="btnLandingSample" class="btn-link-warm btn-tactile" type="button">
+              ✨ 先试真实示例（秒开体验）
+            </button>
+          </div>
+        </div>
+
+        <div class="landing-right">
+          <div class="mascot-stage" id="mascotStage">
+            <div class="mascot-orbit" aria-hidden="true">
+              <span class="orbit-spark s1">✦</span>
+              <span class="orbit-spark s2">●</span>
+              <span class="orbit-spark s3">✦</span>
+            </div>
+            <div class="mascot-halo"></div>
+            <div id="mascotSpeech" class="mascot-speech">Hi！我是小真，点我打个招呼 ✨</div>
+            <img id="mascotHero" class="mascot-hero" src="/static/assets/mascot.svg" alt="TrueFit 小真" title="点一点小真" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- STEP 1: Clean Upload & Start          -->
+    <!-- ===================================== -->
+    <section id="step-1" class="view no-print">
+      <div class="step1-head">
+        <div class="mini-mascot-row">
+          <img class="mini-mascot" src="/static/assets/mascot.svg" alt="小真" />
+          <div>
+            <h2>先告诉我你的经历，和你想去的岗位</h2>
+            <p>支持上传简历文件或直接粘贴，文字模式已开启极速单次诊断</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <!-- Resume Card -->
+        <div class="glass-card spotlight" data-spotlight>
+          <div class="panel-head">
+            <span class="panel-title">📄 我的原简历</span>
+            <label class="chip-btn btn-tactile">
+              <input id="resumeFile" type="file" accept=".docx,.pdf,.txt,.md" hidden />
+              上传 .docx / .pdf
+            </label>
+          </div>
+          <div id="resumeFileTag" class="file-tag hidden"></div>
+          <textarea id="resumeText" class="clean-textarea" rows="11" placeholder="在这里粘贴原简历内容，或点击右上角上传文件..."></textarea>
+          <div class="panel-foot">
+            <span id="resumeCount" class="foot-hint">0 字</span>
+            <span class="foot-safe">🛡 本地解析 · 隐私不存库</span>
+          </div>
+        </div>
+
+        <!-- JD Card -->
+        <div class="glass-card spotlight" data-spotlight>
+          <div class="panel-head">
+            <span class="panel-title">🎯 目标岗位 JD</span>
+            <div class="seg-control" id="jdSeg">
+              <div class="seg-thumb" id="jdSegThumb"></div>
+              <button class="seg-item active" data-mode="text" type="button">贴文字（更快）</button>
+              <button class="seg-item" data-mode="image" type="button">传截图</button>
+            </div>
+          </div>
+
+          <div id="jdTextPanel">
+            <textarea id="jdText" class="clean-textarea" rows="11" placeholder="粘贴目标岗位名称、职责与要求..."></textarea>
+          </div>
+
+          <div id="jdImagePanel" class="hidden">
+            <label class="img-drop" id="jdDropzone">
+              <input id="jdImageFile" type="file" accept="image/*" hidden />
+              <div id="jdDropPrompt" class="img-drop-prompt">
+                <div class="drop-glyph">⇪</div>
+                <div class="drop-main">拖拽或点击上传招聘截图</div>
+                <div class="drop-sub">支持 BOSS 直聘 / 官网截图 · 自动过滤噪声</div>
+              </div>
+              <img id="jdPreviewImg" class="img-preview hidden" alt="JD截图" />
+            </label>
+          </div>
+
+          <div class="panel-foot">
+            <span id="jdFootHint" class="foot-hint">单次联合诊断，约 8~12 秒出稿</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <button id="btnStart" class="btn-primary-xl btn-tactile btn-shimmer" data-magnetic type="button">
+          <span>开始诊断与精修</span>
+          <span class="arrow">→</span>
+        </button>
+        <button id="btnSample" class="btn-link btn-tactile" type="button">✨ 一键填入真实求职示例</button>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- STEP 2: Unified Dual-Pane Workspace   -->
+    <!-- ===================================== -->
+    <section id="step-2" class="view">
+      <div class="workspace">
+        <!-- LEFT PANE: AI Copilot -->
+        <aside class="copilot-pane no-print">
+          <div class="copilot-tabs" id="copilotTabs">
+            <div class="copilot-tab-thumb" id="copilotThumb"></div>
+            <button class="ctab active" data-tab="diag" type="button">诊断</button>
+            <button class="ctab" data-tab="deep" type="button">追问深挖</button>
+            <button class="ctab" data-tab="chat" type="button">对话改稿</button>
+          </div>
+
+          <!-- TAB A: Diagnosis -->
+          <div id="pane-diag" class="pane-body active">
+            <div class="score-card">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 84 84">
+                  <circle class="r-bg" cx="42" cy="42" r="35" />
+                  <circle class="r-fg" id="scoreArc" cx="42" cy="42" r="35" stroke-dasharray="220" stroke-dashoffset="220" />
+                </svg>
+                <div class="ring-val"><span id="scoreVal">0</span><small>分</small></div>
+              </div>
+              <div class="score-meta">
+                <div id="diagRole" class="diag-role">目标岗位</div>
+                <p id="diagSummary" class="diag-desc"></p>
+              </div>
+            </div>
+
+            <div class="tag-cloud" id="diagKeywords"></div>
+
+            <div class="sub-label">可以继续提升的地方</div>
+            <div id="diagGaps" class="gap-stack"></div>
+
+            <div class="sub-label">选一段经历深挖亮点（或切到「对话改稿」自由改）</div>
+            <div id="diagExpList" class="mini-exp-list"></div>
+          </div>
+
+          <!-- TAB B: Deep-Dive -->
+          <div id="pane-deep" class="pane-body">
+            <div id="deepEmpty" class="empty-state">
+              <img class="empty-mascot" src="/static/assets/mascot.svg" alt="小真" />
+              <div class="empty-title">选一段经历，我们一起挖亮点</div>
+              <p>点击「诊断」中的经历卡片，或直接悬停右侧简历点击「✨ 深挖」</p>
+              <button id="btnGoPickExp" class="chip-btn btn-tactile" type="button">去选一段经历</button>
+            </div>
+
+            <div id="deepActive" class="deep-wrap hidden">
+              <div class="deep-top">
+                <div>
+                  <div class="deep-exp-name" id="deepExpName">经历名称</div>
+                  <div class="turn-dots" id="turnDots">
+                    <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+                    <span class="turn-txt" id="turnTxt">第 1/3 轮</span>
+                  </div>
+                </div>
+                <button id="btnToggleWl" class="chip-btn btn-tactile" type="button">白名单</button>
+              </div>
+
+              <div id="wlDrawer" class="wl-drawer hidden">
+                <div class="wl-mini-title">🛡 事实白名单（改写唯一来源）</div>
+                <div id="wlContent" class="wl-content"></div>
+              </div>
+
+              <div id="deepStream" class="msg-stream"></div>
+
+              <div id="deepResultBox" class="deep-result hidden">
+                <div class="dr-head">
+                  <span id="drGuardBadge" class="pill-ok">✓ 0 幻觉风险</span>
+                  <button id="btnApplyDeep" class="btn-apply btn-tactile" type="button">✓ 应用到右侧简历</button>
+                </div>
+                <div id="drBullets" class="dr-bullets"></div>
+              </div>
+
+              <div id="deepInputArea" class="composer">
+                <div id="deepHints" class="quick-chips"></div>
+                <div class="composer-box">
+                  <textarea id="deepInput" rows="2" placeholder="用大白话告诉我真实细节就好..."></textarea>
+                  <div class="composer-actions">
+                    <button id="btnDeepSkip" class="btn-skip btn-tactile" type="button">跳过</button>
+                    <button id="btnDeepSend" class="btn-send btn-tactile" type="button">发送</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="deepReadyBar" class="ready-bar hidden">
+                <span>✓ 真实事实已收集完成</span>
+                <button id="btnGenDeepRewrite" class="btn-apply btn-tactile" type="button">生成溯源改写 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB C: Free Conversational Editor -->
+          <div id="pane-chat" class="pane-body">
+            <div class="chat-intro-chips">
+              <div class="sub-label" style="margin-top:0">一键快捷精修</div>
+              <div class="quick-chips" id="chatQuickPrompts">
+                <button class="qchip btn-tactile" data-prompt="把整份简历所有描述进一步精简，严控字数确保能轻松排进一页纸，保留核心数字。" type="button">✂ 控字缩进一页</button>
+                <button class="qchip btn-tactile" data-prompt="检查所有经历的小标题，统一精简为2到4个汉字，并去除空泛形容词。" type="button">🏷 统一4字小标题</button>
+                <button class="qchip btn-tactile" data-prompt="保持事实不变的前提下，把经历表达整体调整得更贴合目标岗位视角与业务思维。" type="button">🎯 贴合目标岗位</button>
+                <button class="qchip btn-tactile" data-prompt="精简教育背景的主修课程和个人技能栏，只保留与目标岗位最相关的核心项。" type="button">⚡ 精简课程与技能</button>
+              </div>
+            </div>
+
+            <div id="chatEditStream" class="msg-stream">
+              <div class="ai-row">
+                <img class="chat-avatar" src="/static/assets/mascot.svg" alt="小真" />
+                <div class="bubble bubble-ai">
+                  初稿只是起点，随时告诉我哪里想改：<br/>
+                  • 「把实习第 1 条缩短到 75 字以内」<br/>
+                  • 「把技能栏改得更偏 AI 产品经理」<br/>
+                  • 「把最匹配岗位的项目放第一位」
+                </div>
+              </div>
+            </div>
+
+            <div class="composer">
+              <div class="composer-box">
+                <textarea id="chatEditInput" rows="2" placeholder="输入修改要求（按 Enter 发送，严禁编造红线全程开启）..."></textarea>
+                <div class="composer-actions">
+                  <button id="btnChatEditSend" class="btn-send btn-tactile" type="button">精修</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT PANE: Live Resume Canvas -->
+        <div class="canvas-pane">
+          <div class="canvas-toolbar no-print">
+            <div class="tb-left">
+              <span class="tb-dot"></span>
+              <span id="canvasStatus">实时预览 · 悬停右侧任意模块可深挖或微调</span>
+            </div>
+            <div class="tb-right">
+              <button id="btnUndo" class="tb-btn btn-tactile" type="button" disabled title="撤销上一步修改">↶ 撤销</button>
+              <button id="btnCopyResume" class="tb-btn btn-tactile" type="button">复制文本</button>
+              <button id="btnPrintPdf" class="tb-btn btn-tactile" type="button">导出 PDF</button>
+              <button id="btnToInterview" class="tb-btn-primary btn-tactile" type="button">面试押题 →</button>
+            </div>
+          </div>
+
+          <div class="sheet-scroll">
+            <article id="resumeCanvas" class="resume-paper"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- STEP 3: Interview Prep + Live AI Chat -->
+    <!-- ===================================== -->
+    <section id="step-3" class="view no-print">
+      <div class="prep-layout">
+        <!-- Left: Vertical Line-by-Line Prep Cards -->
+        <div class="prep-main">
+          <div class="prep-head">
+            <div class="mini-mascot-row">
+              <img class="mini-mascot" src="/static/assets/mascot.svg" alt="小真" />
+              <div>
+                <h2>高频面试押题 & 高分示范</h2>
+                <p>点开卡片查看考察意图、答题锚点与口语化回答示例</p>
+              </div>
+            </div>
+            <div class="prep-actions">
+              <button id="btnBackWorkspace" class="chip-btn btn-tactile" type="button">← 返回精修</button>
+              <button id="btnRegenPrep" class="chip-btn btn-tactile" type="button">↻ 重新押题</button>
+            </div>
+          </div>
+
+          <div id="prepCards" class="accordion-list"></div>
+        </div>
+
+        <!-- Right: Interactive AI Interview Coach Chat -->
+        <aside class="prep-chat-pane">
+          <div class="prep-chat-head">
+            <img class="chat-avatar" src="/static/assets/mascot.svg" alt="小真" />
+            <div>
+              <div class="prep-chat-title">面试教练 · 小真</div>
+              <div class="prep-chat-sub">对押题有疑问、想改话术或模拟追问？随时问我</div>
+            </div>
+          </div>
+
+          <div class="prep-quick-wrap">
+            <div class="quick-chips" id="prepQuickChips">
+              <button class="qchip btn-tactile" data-q="把第1题的高分回答示例改得更自然口语化一点" type="button">🗣 第1题更口语化</button>
+              <button class="qchip btn-tactile" data-q="请扮演面试官，针对第1题向我发起一次深度追问" type="button">🎤 模拟追问我</button>
+              <button class="qchip btn-tactile" data-q="如果面试官问我为什么从技术背景转AI产品，该怎么真诚回答？" type="button">💡 跨岗动机怎么答</button>
+            </div>
+          </div>
+
+          <div id="prepChatStream" class="msg-stream">
+            <div class="ai-row">
+              <img class="chat-avatar" src="/static/assets/mascot.svg" alt="小真" />
+              <div class="bubble bubble-ai">
+                这 3 道题都是根据你的定稿简历定制的。你可以直接问我某道题怎么展开、让我帮你改写话术，或者把你的回答发我点评！
+              </div>
+            </div>
+          </div>
+
+          <div class="composer">
+            <div class="composer-box">
+              <textarea id="prepChatInput" rows="2" placeholder="输入问题或你的试答内容（Enter 发送）..."></textarea>
+              <div class="composer-actions">
+                <button id="btnPrepChatSend" class="btn-send btn-tactile" type="button">发送</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Warm Animated Mascot Loader -->
+  <div id="loader" class="loader-backdrop hidden no-print">
+    <div class="loader-card">
+      <img class="loader-mascot" src="/static/assets/mascot.svg" alt="小真正在思考" />
+      <div id="loaderMsg" class="loader-title">小真正在细读你的经历...</div>
+      <div id="loaderSub" class="loader-sub">绝不编造虚构信息，为你提炼最真诚有力的表达</div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div id="feedbackModal" class="modal-bg hidden no-print">
+    <div class="modal-box">
+      <div class="panel-head">
+        <span class="panel-title">💬 体验反馈与吐槽</span>
+        <button id="btnCloseFeedback" class="chip-btn" type="button">关闭</button>
+      </div>
+      <div class="fb-label">整体体验打几分？</div>
+      <div class="rating-row" id="ratingRow">
+        <button class="rate-btn btn-tactile" data-val="1" type="button">😕 1</button>
+        <button class="rate-btn btn-tactile" data-val="2" type="button">😐 2</button>
+        <button class="rate-btn btn-tactile" data-val="3" type="button">🙂 3</button>
+        <button class="rate-btn btn-tactile" data-val="4" type="button">😊 4</button>
+        <button class="rate-btn btn-tactile active" data-val="5" type="button">🤩 5</button>
+      </div>
+      <div class="fb-label">想夸或想吐槽的点（可多选）</div>
+      <div class="quick-chips" id="fbTagRow">
+        <button class="qchip fb-tag btn-tactile" data-tag="响应速度" type="button">响应速度</button>
+        <button class="qchip fb-tag btn-tactile" data-tag="改写质量" type="button">改写质量</button>
+        <button class="qchip fb-tag btn-tactile" data-tag="防幻觉核查" type="button">防幻觉核查</button>
+        <button class="qchip fb-tag btn-tactile" data-tag="追问深度" type="button">追问深度</button>
+        <button class="qchip fb-tag btn-tactile" data-tag="界面体验" type="button">界面体验</button>
+      </div>
+      <textarea id="fbComment" class="clean-textarea" rows="3" placeholder="随便吐槽或提个建议，帮小真变得更好用..."></textarea>
+      <div class="fb-foot">
+        <button id="btnSubmitFeedback" class="btn-apply btn-tactile" type="button">提交反馈</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metrics Modal -->
+  <div id="metricsModal" class="modal-bg hidden no-print">
+    <div class="modal-box">
+      <div class="panel-head">
+        <span class="panel-title">内测埋点看板</span>
+        <button id="btnCloseMetrics" class="chip-btn" type="button">关闭</button>
+      </div>
+      <div id="metricsGrid" class="metrics-grid"></div>
+      <div id="metricsFeedbacks" class="fb-recent hidden"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
